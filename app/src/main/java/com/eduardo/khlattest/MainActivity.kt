@@ -39,7 +39,7 @@ class MainActivity : Activity() {
         val btn = Button(this).apply { text = "Generar clave atestada" }
         log = TextView(this).apply {
             textSize = 12f
-            setTypeface(typeface, android.graphics.Typeface.MONOSPACE)
+            typeface = android.graphics.Typeface.MONOSPACE
         }
         col.addView(btn)
         col.addView(log)
@@ -102,6 +102,6 @@ class MainActivity : Activity() {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         val chain = ks.getCertificateChain(alias) ?: error("sin cadena para $alias")
         val cf = CertificateFactory.getInstance("X.509")
-        return chain.map { cf.generateCertificate(it.inputStream) as X509Certificate }
+        return chain.map { cf.generateCertificate(java.io.ByteArrayInputStream(it)) as X509Certificate }
     }
 }
