@@ -102,6 +102,6 @@ class MainActivity : Activity() {
         val ks = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
         val chain = ks.getCertificateChain(alias) ?: error("sin cadena para $alias")
         val cf = CertificateFactory.getInstance("X.509")
-        return chain.map { cf.generateCertificate(java.io.ByteArrayInputStream(it)) as X509Certificate }
+        return chain.map { cf.generateCertificate(java.io.ByteArrayInputStream(it.encoded)) as X509Certificate }
     }
 }
